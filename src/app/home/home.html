@@ -1,1 +1,20 @@
-<p>home works!</p>
+<header class="navbar">
+    <div>
+        <strong>📚 Biblioteca do Chiquinho</strong>
+    </div>
+        <div class="navbar__center">
+            <!--app-book-search></app-book-search-->
+            <input type="text" placeholder="Pesquisar livros...">
+        </div>
+
+    <div class="navbar__right">
+        <a class="btn">Adicionar Livro</a>
+        <a class="btn btn--outline">Login</a>
+    </div>
+</header>
+
+<main class="container">
+    <h2>Bem-vindo à Biblioteca do Chiquinho!</h2>
+    <p>Aqui você pode encontrar uma vasta coleção de livros para todos os gostos.</p>
+    <app-book-list [item]="'livro'"></app-book-list>
+</main>

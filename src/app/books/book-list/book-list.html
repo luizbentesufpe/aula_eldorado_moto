@@ -1,1 +1,7 @@
-<p>book-list works!</p>
+<div>
+    @for (b of books(); track b.id){
+        <app-book-card [book]="b"></app-book-card>
+    } @empty{
+        <p>No books available.</p>
+    }
+</div>

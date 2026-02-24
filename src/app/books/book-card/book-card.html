@@ -1,1 +1,24 @@
-<p>book-card works!</p>
+<div>
+    <h2>{{ book.title }}</h2>
+    <p>Author: {{ book.author }}</p>
+    <p>Year: {{ book.year }}</p>
+    <img [src]="book.photo" alt="{{ book.title }}" />
+</div>
+
+<article class="book-card">
+    <figure class="book-card_media" *ngIf="book.photo; else noPhoto">
+        <img class="book-card_media" 
+        *ngIf="book.photo"
+        src="book.photo"
+        [alt]="'Capa do livro ' + book.title" 
+        loading="lazy"/>
+    </figure>
+    <ng-template #noPhoto>
+        <div class="book-card__media book-card__media--placeholder">
+            <span> Sem imagem </span>
+        </div>
+    </ng-template>
+    <p class="book-card__title">{{book.title}}</p>
+    <p class="book-card__author">{{book.author}}</p>
+    <p class="book-card__year">{{book.year}}</p>
+</article>
